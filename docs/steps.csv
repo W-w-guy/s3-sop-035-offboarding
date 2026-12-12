@@ -1,0 +1,8 @@
+step_id,step_name,role,support,tmode,basis,sla,sla_unit,sla_desc,output_count,checklist_count,cond,expected_due
+S01,生成交接清单,运营主管,系统管理员,workday,trigger,1,工作日,发起后 1 个工作日内完成,5,2,,2026-07-01T09:30
+S02,指定接手人,运营主管,无,workday,trigger,1,工作日,发起后 1 个工作日内完成,2,2,,2026-07-01T09:30
+S03,逐项交接说明,离职员工,运营主管,workday,trigger,3,工作日,发起后 3 个工作日内完成,3,2,,2026-07-03T09:30
+S04,执行批量转交,运营主管,系统管理员,workday,trigger,1,工作日,发起后 1 个工作日内完成,2,2,,2026-07-01T09:30
+S05,企业微信客户继承,系统管理员,运营主管,workday,trigger,1,工作日,发起后 1 个工作日内完成（条件步骤）,2,2,"{'key': 'wx_enabled', 'expect': True}",2026-07-01T09:30
+S06,账号停用与权限回收,系统管理员,无,start_day,start_day,0,当天,最后工作日当天,3,3,,2026-07-15T09:00
+S07,主管确认,运营主管,无,none,trigger,,—,无固定时限：遗留未转交数为 0 时才可确认,3,2,,—

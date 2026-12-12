@@ -1,0 +1,33 @@
+# Windows 11 / Python 3.11 —— python tools/verify.py 的真实输出
+
+[PASS] [AC1] V01 sop-lint 0 error rc=0 lint=LINT 0 error / 0 warn
+[PASS] [AC1] V02 发布成功 PUBLISH OK {"version": "1.0.0", "warns": 0}
+[PASS] [AC1] V03 模板零 error（引擎自算） errors=0
+[PASS] [AC1] V04 lint 正反向用例 lint pytest 19 passed 0 failed
+[PASS] [AC2] V10 实例生成且步骤数正确 bind=staff steps=7
+[PASS] [AC2] V11 第一步派给绑定对象责任人 assignee='虚拟运营主管甲'
+[PASS] [AC2] V12 责任人来自事件而非常量 换人后 assignee='虚拟责任人乙'
+[PASS] [AC2] V13 缺责任人抛错 ValueError=True
+[PASS] [AC2] V14 正本声明的触发与绑定 event=staff.offboarding_started bind=staff steps=7
+[PASS] [范围] V20 引擎重算 == 手写字面量表 steps=7 不一致=0 
+[PASS] [范围] V21 CSV 期望值 == 手写字面量表 csv 行数=7 不一致=0
+[PASS] [范围] V22 两个源之间互相一致（CSV 与引擎） 两侧相同=True
+[PASS] [范围] V23 时间基准参与推算（基准挪 1 天后截止必须变化） 触发基准步骤=5 未变化=0 
+[PASS] [范围] V30 取消后实例状态 cancelled cancelled
+[PASS] [范围] V31 未完成待办全部 cancelled（done/skipped 不改写） 待办状态=['cancelled', 'cancelled', 'cancelled', 'cancelled', 'skipped', 'cancelled', 'cancelled'] 剩余pending=0
+[PASS] [范围] V32 已完成步骤保持 done（不篡改历史） done
+[PASS] [范围] V33 cancel_on 与工单一致 cancel_on=staff.offboarding_cancelled
+[PASS] [AC1] V40 全量 pytest 47 passed / 0 failed
+[PASS] [AC1] V50 PII 扫描 0 命中 hits=0
+[PASS] [AC3] P01 转交前待办数=7、转交 7 条后待办数=0 转交前=7 转交后=0 code=ok
+[PASS] [AC3] P02 两个桩接口各被调用恰好 1 次 todo.batch_transfer=1 次 / crm.owner_change=1 次
+[PASS] [AC3] P03 反证：只转交 5/7 被拒且待办仍为 7 code=custom_guard_failed detail={'转交数量': 5, '应转交': 7} 剩余=7
+[PASS] [AC3] P04 边界：名下本就 0 条时转交 0 应通过 code=ok
+[PASS] [AC4] P05 未启用企业微信时第⑤步 skipped wx=False -> status=skipped
+[PASS] [AC4] P06 跳过原因逐字等于模板声明 原因='未启用企业微信，客户继承步骤自动跳过'
+[PASS] [AC4] P07 反证：启用企业微信时第⑤步仍 pending wx=True -> status=pending
+[PASS] [AC4] P08 已跳过的第⑤步不能再被完成 code=step_not_pending
+[PASS] [AC5] P09 遗留=2 时第⑦步被拒且仍 pending code=custom_guard_failed detail={'遗留未转交数': 2} status=pending
+[PASS] [AC5] P10 遗留=0 时第⑦步可完成 code=ok status=done
+[PASS] [AC5] P11 边界：不填遗留字段被门禁拦（不当 0） code=missing_required_fields
+SUMMARY 30/30 PASS

@@ -1,0 +1,114 @@
+{
+  "pid": 2596,
+  "code": "S3-SOP-035",
+  "name": "员工离职交接",
+  "tpl_name": "offboarding.json",
+  "base_label": "2026-07-01 周三 09:30 发起 / 最后工作日 2026-07-15",
+  "base_desc": "虚构员工 ST-2026-0001 于 2026-07-01（周三）09:30 发起离职交接，最后工作日 2026-07-15",
+  "caliber_note": "workday = 第 N 个工作日（含发起当日为第 1 个工作日），周末不计；start_day = 最后工作日当天 09:00；none = 无固定时限（S07 由「遗留未转交数为 0」这个业务条件放行，不假装有截止时刻）。",
+  "metric": "交接完成天数 = 发起交接到最后工作日确认完成的天数",
+  "want_due": {
+    "S01": "2026-07-01T09:30",
+    "S02": "2026-07-01T09:30",
+    "S03": "2026-07-03T09:30",
+    "S04": "2026-07-01T09:30",
+    "S05": "2026-07-01T09:30",
+    "S06": "2026-07-15T09:00",
+    "S07": "—"
+  },
+  "want_steps": 7,
+  "want_scripts": 3,
+  "want_trigger": "staff.offboarding_started",
+  "want_cancel": "staff.offboarding_cancelled",
+  "want_owner_role": "运营主管",
+  "want_bind": "staff",
+  "smoke": {
+    "owner": "虚拟运营主管甲",
+    "obj_id": "ST-2026-0001",
+    "at": "2026-07-01T09:30"
+  },
+  "smoke_owner": "虚拟运营主管甲",
+  "mutations": [
+    [
+      "M1 S03 时限 3 个工作日改成 4",
+      "pkg/engine.py",
+      "\"tmode\": \"workday\", \"basis\": \"trigger\", \"sla\": 3,",
+      "\"tmode\": \"workday\", \"basis\": \"trigger\", \"sla\": 4,"
+    ],
+    [
+      "M2 转交数量不足也放行",
+      "pkg/engine.py",
+      "    if n != want:",
+      "    if False:"
+    ],
+    [
+      "M3 遗留未转交数大于 0 也能完成",
+      "pkg/engine.py",
+      "    if left != 0:",
+      "    if False:"
+    ],
+    [
+      "M4 企业微信条件改反",
+      "pkg/engine.py",
+      "\"cond\": {\"key\": \"wx_enabled\", \"expect\": True},",
+      "\"cond\": {\"key\": \"wx_enabled\", \"expect\": False},"
+    ],
+    [
+      "M5 取消事件改错",
+      "pkg/engine.py",
+      "\"cancel_on\": \"staff.offboarding_cancelled\",",
+      "\"cancel_on\": \"staff.terminated\","
+    ],
+    [
+      "M6 S06 最后工作日改成发起日",
+      "pkg/engine.py",
+      "\"tmode\": \"start_day\", \"basis\": \"start_day\", \"sla\": 0,",
+      "\"tmode\": \"workday\", \"basis\": \"trigger\", \"sla\": 0,"
+    ],
+    [
+      "M12 S04 不调用两个桩接口",
+      "pkg/engine.py",
+      "        call_mock(\"crm.owner_change\", {\"staff_id\": inst[\"bind_id\"], \"count\": n})",
+      "        pass"
+    ],
+    [
+      "M7 首步派单人写死常量（不再读事件）",
+      "pkg/sopkernel.py",
+      "        inst[\"steps\"][0][\"assignee\"] = owner",
+      "        inst[\"steps\"][0][\"assignee\"] = \"某个固定负责人\""
+    ],
+    [
+      "M8 取消时只改实例状态、不改待办",
+      "pkg/sopkernel.py",
+      "                s[\"status\"] = STATUS_CANCELLED",
+      "                s[\"status\"] = STATUS_PENDING"
+    ],
+    [
+      "M9 lint 恒返回无错（检查器失明）",
+      "pkg/sopkernel.py",
+      "        return errs, warns\n\n    def publish(tpl):",
+      "        return [], []\n\n    def publish(tpl):"
+    ],
+    [
+      "M10 门禁只判 None（空串也算已填）",
+      "pkg/sopkernel.py",
+      "        lack = [k for k in need if payload.get(k) in (None, \"\", [], {})]",
+      "        lack = [k for k in need if payload.get(k) is None]"
+    ],
+    [
+      "M11 工作日计数把「含当日」改成不含",
+      "pkg/sopkernel.py",
+      "    d, left = cur, n - 1",
+      "    d, left = cur, n"
+    ]
+  ],
+  "ac_map": {
+    "lint": "AC1",
+    "instance": "AC2",
+    "due": "范围",
+    "workdone": "AC3",
+    "cond_skip": "AC4",
+    "leftover": "AC5",
+    "cancel": "范围"
+  }
+}

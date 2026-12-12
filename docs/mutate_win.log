@@ -1,0 +1,19 @@
+# Windows 11 / Python 3.11 —— python tools/mutate.py 的真实输出
+
+[OK] 原件基线全绿（副本内 1 passed）
+[CAUGHT] M1 S03 时限 3 个工作日改成 4  -> 测试正确地变红了（FAILED tests/test_integration.py::test_ac2_due_times_equal_handwritten_table）
+[CAUGHT] M2 转交数量不足也放行  -> 测试正确地变红了（FAILED tests/test_integration.py::test_ac3_partial_transfer_rejected - assert...）
+[CAUGHT] M3 遗留未转交数大于 0 也能完成  -> 测试正确地变红了（FAILED tests/test_integration.py::test_ac5_leftover_blocks_s07 - assert (not ...）
+[CAUGHT] M4 企业微信条件改反  -> 测试正确地变红了（FAILED tests/test_integration.py::test_ac4_wx_disabled_skips_s05 - AssertionE...）
+[CAUGHT] M5 取消事件改错  -> 测试正确地变红了（FAILED tests/test_integration.py::test_ac2_shipped_json_and_csv - AssertionEr...）
+[CAUGHT] M6 S06 最后工作日改成发起日  -> 测试正确地变红了（FAILED tests/test_integration.py::test_ac2_due_times_equal_handwritten_table）
+[CAUGHT] M12 S04 不调用两个桩接口  -> 测试正确地变红了（FAILED tests/test_integration.py::test_ac3_two_mock_apis_called_exactly_once）
+[CAUGHT] M7 首步派单人写死常量（不再读事件）  -> 测试正确地变红了（FAILED tests/test_integration.py::test_ac2_first_step_assigned_to_site_ops_supervisor）
+[CAUGHT] M8 取消时只改实例状态、不改待办  -> 测试正确地变红了（FAILED tests/test_integration.py::test_cancel_makes_pending_cancelled - Asser...）
+[CAUGHT] M9 lint 恒返回无错（检查器失明）  -> 测试正确地变红了（FAILED tests/test_lint.py::test_ac1_lint_e01_missing_field - AssertionError: []）
+[CAUGHT] M10 门禁只判 None（空串也算已填）  -> 测试正确地变红了（FAILED tests/test_integration.py::test_ac3_gate_rejects_empty_string - Assert...）
+[CAUGHT] M11 工作日计数把「含当日」改成不含  -> 测试正确地变红了（FAILED tests/test_integration.py::test_ac2_due_times_equal_handwritten_table）
+
+说明：上面每条 CAUGHT 都是「故意改坏后测试变红」，这是它应该有的样子；
+      要看的是 MISSED（改坏了但没被抓到）与 INVALID（改坏没生效，需重选锚点）。
+MUTATION SUMMARY  CAUGHT 12 / MISSED 0 / INVALID 0  （共 12 处）
